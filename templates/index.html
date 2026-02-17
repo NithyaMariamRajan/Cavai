@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>CavAI - Dental Cavity Detection</title>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/font-awesome.min.css') }}">
+ <link rel="stylesheet" href="{{url_for('static', filename='css/animate.css') }}">
+ <link rel="stylesheet" href="{{url_for('static', filename='css/owl.carousel.css') }}">
+ <link rel="stylesheet" href="{{url_for('static', filename='css/owl.theme.default.min.css') }}">
+ <link rel="stylesheet" href="{{url_for('static', filename='css/tooplate-style.css') }}">
+
+</head>
+
+<body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
+
+<!-- PRE LOADER -->
+<section class="preloader">
+  <div class="spinner">
+    <span class="spinner-rotate"></span>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="navbar navbar-default navbar-static-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+        <span class="icon icon-bar"></span>
+        <span class="icon icon-bar"></span>
+        <span class="icon icon-bar"></span>
+      </button>
+      <a href="index.html" class="navbar-brand"><i class="fa fa-h-square"></i>CavAI</a>
+    </div>
+
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="#top" class="smoothScroll">Home</a></li>
+        <li><a href="#about" class="smoothScroll">About</a></li>
+        <li><a href="#google-map" class="smoothScroll">Contact</a></li>
+        <li class="appointment-btn"><a href="#appointment">Start Scan</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HOME SECTION -->
+<section id="home" class="slider" data-stellar-background-ratio="0.5">
+  <div class="container">
+    <div class="row">
+      <div class="owl-carousel owl-theme">
+        <div class="item item-first">
+          <div class="caption">
+            <div class="col-md-offset-1 col-md-10">
+              <h3>Let's make your smile brighter</h3>
+              <h1>AI-Powered Dental Care</h1>
+              <a href="#appointment" class="section-btn btn btn-default smoothScroll">Start Scan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT / UPLOAD SECTION -->
+<section id="appointment" data-stellar-background-ratio="3">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-6 col-sm-6">
+        <img src="images/appointment-image.jpg" class="img-responsive" alt="">
+      </div>
+
+      <div class="col-md-6 col-sm-6">
+
+        <!-- USER DETAILS SECTION -->
+        <div id="appointment-section">
+          <form id="appointment-form" role="form" method="post" action="#">
+            <div class="section-title wow fadeInUp" data-wow-delay="0.4s">
+              <h2>Book Your Free AI Scan</h2>
+              <p>Enter your details to begin your dental health check.</p>
+            </div>
+
+            <div class="wow fadeInUp" data-wow-delay="0.8s">
+              <div class="col-md-6 col-sm-6">
+                <label for="name">Full Name</label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name">
+              </div>
+
+              <div class="col-md-6 col-sm-6">
+                <label for="email">Email Address</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+              </div>
+
+              <div class="col-md-6 col-sm-6">
+                <label for="date">Preferred Date</label>
+                <input type="date" name="date" class="form-control">
+              </div>
+
+              <div class="col-md-12 col-sm-12">
+                <label for="telephone">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" name="phone" placeholder="Enter your phone number">
+
+                <label for="message">Additional Message</label>
+                <textarea class="form-control" rows="5" id="message" name="message" placeholder="Optional notes..."></textarea>
+
+                <button type="button" class="form-control btn btn-primary" id="check-cavity-btn"
+                  style="background-color:#a5c422; color:#ffffff; font-weight:600; height:50px; border:none; border-radius:3px; width:100%; margin-top:10px;">
+                  Continue to Upload
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <!-- IMAGE TYPE SELECTION -->
+        <div id="image-type-section" style="display:none;">
+          <div class="section-title">
+            <h2>Select Image Type</h2>
+             <p>Choose the type of dental image for analysis</p>
+          </div>
+
+            <button class="form-control btn btn-primary"
+              id="intraoral-btn"
+              style="margin-bottom:10px; background:#a5c422;">
+              Intraoral Image Detection
+            </button>
+
+            <button class="form-control btn btn-primary"
+              id="xray-btn"
+              style="background:#5bc0de;">
+              X-ray Image Detection
+            </button>
+        </div>
+
+        <!-- UPLOAD IMAGE SECTION -->
+        <div id="check-cavity-section" style="display:none;">
+          <form id="cavity-form" role="form" method="post" enctype="multipart/form-data">
+            <div class="section-title wow fadeInUp" data-wow-delay="0.4s">
+              <h2>Upload Your Dental Image</h2>
+              <p>Upload a clear image for AI cavity analysis.</p>
+            </div>
+
+            <div class="upload-card wow fadeInUp" data-wow-delay="0.8s">
+              <div class="upload-area" id="upload-area">
+                <i class="fa fa-cloud-upload upload-icon"></i>
+                <p>Drag & Drop your image here or <span class="highlight">browse</span></p>
+                <input type="file" id="cavity-image" name="cavity-image" accept="image/*" hidden required>
+              </div>
+
+              <div id="preview-container" style="display:none;">
+                <img id="preview-image" src="" alt="Preview" style="max-width:100%; height:auto; border:1px solid #ccc; padding:5px;"/>
+                <button type="button" id="remove-image" class="remove-btn">Remove</button>
+              </div>
+
+              <button type="submit" id="analyze-btn"
+                 style="background-color:#a5c422; color:#ffffff; font-weight:600; height:50px; border:none; border-radius:4px; width:100%; margin-top:10px;">
+                 Start Analysis
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RESULT WRAPPER -->
+        <div id="result-wrapper"></div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPT TOGGLE + UPLOAD PREVIEW -->
+
+<script>
+  // Switch from form to upload
+  document.getElementById('check-cavity-btn').addEventListener('click', function () {
+  document.getElementById('appointment-section').style.display = 'none';
+  document.getElementById('image-type-section').style.display = 'block';
+});
+
+
+  // Upload logic
+  const uploadArea = document.getElementById('upload-area');
+  const fileInput = document.getElementById('cavity-image');
+  const previewContainer = document.getElementById('preview-container');
+  const previewImage = document.getElementById('preview-image');
+  const removeBtn = document.getElementById('remove-image');
+  const analyzeBtn = document.getElementById('analyze-btn');
+  const resultWrapper = document.getElementById('result-wrapper');
+
+  uploadArea.addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', function () {
+    const file = this.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        previewImage.src = e.target.result;
+        previewContainer.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  removeBtn.addEventListener('click', function () {
+    fileInput.value = "";
+    previewContainer.style.display = 'none';
+    resultWrapper.innerHTML = ""; // Clear previous results
+  });
+
+  // Handle form submission and send image to Flask backend
+  document.getElementById('cavity-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const file = fileInput.files[0];
+    if (!file) {
+        alert("Please select an image first!");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("image", file, file.name);
+    formData.append("image_type", selectedType.toLowerCase());
+
+
+    analyzeBtn.innerText = "Analyzing...";
+    analyzeBtn.disabled = true;
+    resultWrapper.innerHTML = ""; // Clear previous results
+
+    
+    fetch("/user/analyze", { method: "POST", body: formData})
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const resultContainer = document.createElement('div');
+            resultContainer.style.marginTop = "20px";
+            resultContainer.innerHTML = `
+              <h3>Analysis Result:</h3>
+              <div style="width:100%; max-width:500px; margin:auto; text-align:center;">
+                <img src="${data.result_image}" style="width:100%; height:auto; border:1px solid #ccc; padding:10px;" />
+              </div>
+            `;
+            resultWrapper.appendChild(resultContainer);
+        } else {
+            alert("Error: " + (data.error || data.message || "Unknown error"));
+
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Something went wrong. Please try again.");
+    })
+    .finally(() => {
+        analyzeBtn.innerText = "Start Analysis";
+        analyzeBtn.disabled = false;
+    });
+});
+let selectedType = "";
+
+document.getElementById("intraoral-btn").addEventListener("click", () => {
+  selectedType = "intraoral";
+  document.getElementById("image-type-section").style.display = "none";
+  document.getElementById("check-cavity-section").style.display = "block";
+});
+
+document.getElementById("xray-btn").addEventListener("click", () => {
+  selectedType = "xray";
+  document.getElementById("image-type-section").style.display = "none";
+  document.getElementById("check-cavity-section").style.display = "block";
+});
+
+</script>
+
+
+<!-- LIBRARIES --> 
+<script src="{{ url_for('static', filename='js/jquery.js') }}"></script>
+<script src="{{url_for('static', filename='js/bootstrap.min.js') }}"></script>
+<script src="{{url_for('static', filename='js/jquery.sticky.js') }}"></script>
+<script src="{{url_for('static', filename='js/jquery.stellar.min.js') }}"></script>
+<script src="{{url_for('static', filename='js/wow.min.js') }}"></script>
+<script src="{{url_for('static', filename='js/smoothscroll.js') }}"></script>
+<script src="{{url_for('static', filename='js/owl.carousel.min.js') }}"></script>
+<script src="{{url_for('static', filename='js/custom.js') }}"></script>
+
+</body>
+</html>

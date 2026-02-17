@@ -1,0 +1,12 @@
+# VS Code settings and extensions
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python caches and virtual environments (for future backend)
+__pycache__/
+*.pyc
+venv/
+env/
